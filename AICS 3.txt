@@ -1,0 +1,22 @@
+AICS 3
+Split sample data into training and test sets. (Use suitable 
+data set). 
+Code 
+import pandas as pd 
+from sklearn.model_selection import train_test_split 
+# Load dataset 
+data = pd.read_csv("spam_or_not_spam.csv") 
+# Check columns 
+print(data.columns) 
+# Features and target 
+X = data['email']   # input 
+y = data['label']   # output 
+# Split data 
+X_train, X_test, y_train, y_test = train_test_split( 
+X, y, test_size=0.2, random_state=42 
+) 
+# Display output 
+print("X_train:\n", X_train.head()) 
+print("\nX_test:\n", X_test.head()) 
+print("\ny_train:\n", y_train.head()) 
+print("\ny_test:\n", y_test.head())

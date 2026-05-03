@@ -1,0 +1,12 @@
+AICS 4
+Perform feature engineering operations on raw data. (Use 
+suitable data set). 
+Code 
+import pandas as pd 
+data = pd.read_csv("spam_or_not_spam.csv") 
+# Fix missing values 
+data['email'] = data['email'].fillna("") 
+# Feature engineering 
+data['email_length'] = data['email'].apply(len) 
+data['word_count'] = data['email'].apply(lambda x: len(x.split())) 
+print(data.head())
